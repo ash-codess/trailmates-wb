@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trailmates — Three Ways to Fall for Delhi</title>
+
+  <!-- Swiss Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- GSAP Core + QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* =========================================================
+       SWISS DESIGN TOKENS (EDIT COLORS, FONT & TIMING HERE)
+       ========================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --bg: #0a0a0c;
+      --fg: #f7f6f2;
+      --fg-muted: rgba(247, 246, 242, 0.78);
+      --line: rgba(247, 246, 242, 0.2);
+      --accent: #f26419;       /* Trailmates Vibrant Orange */
+      --navy: #0f2537;         /* Trailmates Deep Navy */
+      --glass: rgba(14, 16, 20, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Full-Viewport Stage */
+    .stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Individual Full-Bleed Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      will-change: transform, opacity, clip-path;
+    }
+
+    .slide.is-current {
+      visibility: visible;
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* Local Image Layer */
+    .slide-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 72% 28%, #261b18 0%, #0d0e12 68%, #070709 100%);
+    }
+
+    .slide-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) contrast(1.06);
+      will-change: transform;
+    }
+
+    /* Editorial Swiss Scrim */
+    .slide-bg-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 10, 12, 0.62) 0%,
+        rgba(10, 10, 12, 0.14) 42%,
+        rgba(10, 10, 12, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       UNIFIED SWISS TOP NAVBAR
+       ========================================================= */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: clamp(14px, 2.4vw, 28px) clamp(18px, 3.6vw, 48px) 0;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      width: 100%;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      pointer-events: auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 12px;
+      background: var(--line);
+    }
+
+    .brand-city {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slide-counter {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg-muted);
+    }
+
+    /* Small Transparent Play / Pause Button Inside Navbar */
+    .audio-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--fg);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .audio-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .audio-toggle.is-playing {
+      border-color: var(--accent);
+    }
+
+    .audio-toggle svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    #mp3Picker {
+      display: none;
+    }
+
+    /* =========================================================
+       12-COLUMN SWISS GRID OVERLAY
+       ========================================================= */
+    .swiss-grid {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(18px, 3.6vw, 48px);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+    }
+
+    /* Left-Bottom Swiss Content Block */
+    .hero-copy {
+      grid-column: 1 / 8;
+      grid-row: 3;
+      align-self: end;
+      padding-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .headline-mask {
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .headline {
+      font-size: clamp(2.35rem, 6.2vw, 5.8rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      will-change: transform, opacity;
+    }
+
+    .description {
+      max-width: 48ch;
+      font-size: clamp(0.92rem, 1.15vw, 1.1rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--fg-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Quick Action Buttons on Slides */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* QR Registration Card (Slide 7) */
+    .qr-panel {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      margin-top: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-box {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box img,
+    .qr-box canvas {
+      width: 84px !important;
+      height: 84px !important;
+      display: block;
+    }
+
+    .qr-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .qr-info span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .qr-info strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .qr-info a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    /* Right-Bottom Swiss Coordinates + Real-Time Weather & Controls */
+    .meta-column {
+      grid-column: 8 / 13;
+      grid-row: 3;
+      align-self: end;
+      justify-self: end;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      padding-bottom: 6px;
+    }
+
+    .telemetry-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.71rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .telemetry-divider {
+      opacity: 0.35;
+    }
+
+    .live-weather {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--fg);
+      font-weight: 700;
+    }
+
+    .live-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38d399;
+      box-shadow: 0 0 8px #38d399;
+      flex-shrink: 0;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      color: var(--fg);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      width: 24px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-pill-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE ADJUSTMENTS
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero-copy {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-self: end;
+        padding-top: 64px;
+      }
+      .headline {
+        font-size: clamp(2.05rem, 9vw, 3.3rem);
+      }
+      .description {
+        font-size: 0.88rem;
+        margin-bottom: 12px;
+      }
+      .meta-column {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        width: 100%;
+        align-items: flex-start;
+        justify-self: start;
+        text-align: left;
+        gap: 10px;
+      }
+      .telemetry-strip {
+        justify-content: flex-start;
+        font-size: 0.64rem;
+        padding: 6px 10px;
+      }
+      .nav-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-pill {
+        width: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand-divider,
+      .brand-city {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Unified Swiss Top Navbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark" id="brandHome" title="Return to first slide">
+        <span class="brand-dot"></span>
+        <span class="brand-title">TRAILMATES</span>
+        <span class="brand-divider"></span>
+        <span class="brand-city">NEW DELHI</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="slide-counter" id="slideCounter">01 / 07</span>
+        <button
+          class="audio-toggle"
+          id="audioToggle"
+          type="button"
+          aria-label="Play or pause Dilli - 6 music"
+          title="Play / Pause Dilli - 6"
+        >
+          <svg id="iconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="iconPause" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Local MP3 Audio: C:\Users\astha\Downloads\Design\To_del\code\Dilli - 6.mp3 -->
+  <audio id="localAudio" preload="auto" autoplay loop></audio>
+  <input type="file" id="mp3Picker" accept="audio/mp3,audio/*" />
+
+  <!-- Full-Viewport GSAP Slideshow Stage -->
+  <main class="stage" id="stage"></main>
+
+  <script>
+    /* =========================================================
+       TRAILMATES SLIDES — MAPPED TO YOUR 7 LOCAL IMAGES
+       ========================================================= */
+    const BASE_LOCAL_FOLDER = 'file:///C:/Users/astha/Downloads/Design/To_del/code/';
+
+    const SLIDES = [
+      {
+        index: '01 / 07',
+        kicker: 'Trailmates • Curated Walking Experiences',
+        price: '3 Signature Trails',
+        headline: 'Three Ways to<br>Fall for Delhi.',
+        description: 'Small-group, story-driven walks across Old and New Delhi—from golden-hour river ghats to bustling bazaars and neon-lit night lanes.',
+        place: 'YAMUNA GHAT & CP',
+        coords: '28.6315° N, 77.2167° E',
+        lat: 28.6315,
+        lon: 77.2167,
+        ctaText: 'Register Now',
+        ctaAction: 'register',
+        file: 'im_1.jpg',
+        focal: 'center 42%'
+      },
+      {
+        index: '02 / 07',
+        kicker: 'Trail 01 • Spiritual & Heritage Walk',
+        price: '$30 | 3–4 hrs',
+        headline: 'Culture &amp;<br>Faith in Delhi',
+        description: 'Temples, churches, mosques, and a community langar meal—experience living devotion across Jama Masjid, Bangla Sahib, and historic shrines.',
+        place: 'JAMA MASJID & OLD DELHI',
+        coords: '28.6507° N, 77.2334° E',
+        lat: 28.6507,
+        lon: 77.2334,
+        ctaText: 'Book This Trail',
+        ctaAction: 'Culture & Faith in Delhi ($30 | 3-4 hrs)',
+        file: 'im_4.jpg',
+        focal: 'center 32%'
+      },
+      {
+        index: '03 / 07',
+        kicker: 'Trail 02 • Bazaars & Artisan Guilds',
+        price: '$30 | 3–4 hrs',
+        headline: 'Delhi<br>Shopping Trail',
+        description: 'Markets, crafts, and treasures—navigate oxidized silver jhumkas, handloom textiles, brassware, and local bargaining secrets with an insider.',
+        place: 'JANPATH & CHANDNI CHOWK',
+        coords: '28.6258° N, 77.2194° E',
+        lat: 28.6258,
+        lon: 77.2194,
+        ctaText: 'Book This Trail',
+        ctaAction: 'Delhi Shopping Trail ($30 | 3-4 hrs)',
+        file: 'im_6.jpg',
+        focal: 'center 45%'
+      },
+      {
+        index: '04 / 07',
+        kicker: 'Trail 03 • Evening Culinary & Nightlife Walk',
+        price: '$30 | 3–4 hrs',
+        headline: 'Delhi<br>After Dark',
+        description: 'Food, drinks, and a buzzing night out—explore Hauz Khas Village’s lantern-lit alleys, rooftop lounges, and iconic late-night eats.',
+        place: 'HAUZ KHAS & CP',
+        coords: '28.5535° N, 77.1943° E',
+        lat: 28.5535,
+        lon: 77.1943,
+        ctaText: 'Book This Trail',
+        ctaAction: 'Delhi After Dark ($30 | 3-4 hrs)',
+        file: 'im_7.jpg',
+        focal: 'center 28%'
+      },
+      {
+        index: '05 / 07',
+        kicker: 'Mughal Charbagh • 1570',
+        price: 'Guided Walks',
+        headline: 'Imperial<br>Reflections',
+        description: 'Trace the sandstone arches and water channels of Humayun’s Tomb—where Persian garden geometry shaped Delhi’s skyline.',
+        place: 'NIZAMUDDIN EAST',
+        coords: '28.5933° N, 77.2507° E',
+        lat: 28.5933,
+        lon: 77.2507,
+        ctaText: 'Book a Walk',
+        ctaAction: 'register',
+        file: 'im_2.jpg',
+        focal: 'center 35%'
+      },
+      {
+        index: '06 / 07',
+        kicker: 'Mehrauli Archaeological Park • 1193',
+        price: 'Daily Departures',
+        headline: 'Carved in<br>Red Sandstone',
+        description: 'Step through centuries-old stone frames at Qutb Minar—every Trailmates route blends deep storytelling with unhurried exploration.',
+        place: 'MEHRAULI, SOUTH DELHI',
+        coords: '28.5245° N, 77.1855° E',
+        lat: 28.5245,
+        lon: 77.1855,
+        ctaText: 'See Registration',
+        ctaAction: 'register',
+        file: 'im_3.jpg',
+        focal: 'center 26%'
+      },
+      {
+        index: '07 / 07',
+        kicker: 'Limited Small-Group Spots',
+        price: '$30 Per Trail',
+        headline: 'Scan to Register<br>for the Tour!',
+        description: 'Pick your trail—Culture & Faith, Shopping Trail, or Delhi After Dark—and reserve your spot directly via email or QR scan.',
+        place: 'SAFDARJUNG & CP',
+        coords: '28.5893° N, 77.2106° E',
+        lat: 28.5893,
+        lon: 77.2106,
+        isRegisterSlide: true,
+        file: 'im_5.jpg',
+        focal: 'center 32%'
+      }
+    ];
+
+    /* =========================================================
+       BUILD DOM & GENERATE SCANNABLE REGISTRATION QR CODE
+       ========================================================= */
+    const stage = document.getElementById('stage');
+    const slideCounter = document.getElementById('slideCounter');
+    const BOOKING_MAILTO = 'mailto:trailmates9@gmail.com?subject=Trailmates%20Delhi%20Tour%20Registration&body=Hi%20Trailmates%2C%0A%0AI%20would%20like%20to%20register%20for%20a%20Delhi%20trail%20(%2430%20%7C%203-4%20hrs).%0A%0APreferred%20Trail%3A%20%0APreferred%20Date%3A%20%0ANumber%20of%20Guests%3A%20';
+
+    function renderSlides() {
+      stage.innerHTML = SLIDES.map((s, i) => `
+        <section class="slide ${i === 0 ? 'is-current' : ''}" data-slide="${i}">
+          <div class="slide-bg-wrap">
+            <img
+              class="slide-bg"
+              src="${s.file}"
+              data-fallback="${BASE_LOCAL_FOLDER}${s.file}"
+              style="object-position: ${s.focal};"
+              alt="${s.headline.replace(/<[^>]*>/g, ' ')}"
+            />
+          </div>
+
+          <div class="swiss-grid">
+            <div class="hero-copy">
+              <div class="badge-row">
+                <span class="kicker">${s.kicker}</span>
+                <span class="price-tag">${s.price}</span>
+              </div>
+
+              <div class="headline-mask">
+                <h1 class="headline">${s.headline}</h1>
+              </div>
+
+              <p class="description">${s.description}</p>
+
+              ${s.isRegisterSlide ? `
+                <div class="qr-panel">
+                  <div class="qr-box" id="qrTarget"></div>
+                  <div class="qr-info">
+                    <span>Instant Tour Registration</span>
+                    <strong>$30 · 3–4 Hours</strong>
+                    <a href="${BOOKING_MAILTO}">trailmates9@gmail.com</a>
+                  </div>
+                </div>
+              ` : `
+                <div class="cta-row">
+                  <button class="btn-primary magnetic-btn" data-cta="${s.ctaAction}">
+                    ${s.ctaText} →
+                  </button>
+                  <a class="btn-ghost magnetic-btn" href="${BOOKING_MAILTO}">
+                    trailmates9@gmail.com
+                  </a>
+                </div>
+              `}
+            </div>
+
+            <div class="meta-column">
+              <div class="telemetry-strip">
+                <span>${s.place} · ${s.coords}</span>
+                <span class="telemetry-divider">|</span>
+                <span class="live-weather" data-lat="${s.lat}" data-lon="${s.lon}">
+                  <span class="live-pulse"></span>
+                  <span class="weather-text">SYNCING TEMP…</span>
+                </span>
+              </div>
+
+              <div class="nav-controls">
+                <button class="arrow-btn prev-btn" aria-label="Previous slide">←</button>
+                <div class="nav-pills" role="tablist">
+                  ${SLIDES.map((_, idx) => `
+                    <button class="nav-pill" data-goto="${idx}" aria-label="Slide ${idx + 1}">
+                      <span class="nav-pill-fill"></span>
+                    </button>
+                  `).join('')}
+                </div>
+                <button class="arrow-btn next-btn" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `).join('');
+
+      // Local path fallback if opened outside the code directory
+      stage.querySelectorAll('.slide-bg').forEach((img) => {
+        img.addEventListener('error', function onErr() {
+          if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+            this.src = this.dataset.fallback;
+          }
+        }, { once: true });
+      });
+
+      const qrTarget = document.getElementById('qrTarget');
+      if (qrTarget && window.QRCode) {
+        new QRCode(qrTarget, {
+          text: BOOKING_MAILTO,
+          width: 168,
+          height: 168,
+          colorDark: '#0f2537',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    renderSlides();
+
+    /* =========================================================
+       REAL-TIME WEATHER ENGINE (OPEN-METEO LIVE TELEMETRY)
+       ========================================================= */
+    function decodeWeatherCode(code) {
+      if (code === 0) return 'CLEAR';
+      if (code === 1 || code === 2) return 'PARTLY CLOUDY';
+      if (code === 3) return 'OVERCAST';
+      if (code === 45 || code === 48) return 'MIST / HAZE';
+      if (code >= 51 && code <= 67) return 'RAIN';
+      if (code >= 80 && code <= 82) return 'SHOWERS';
+      if (code >= 95) return 'STORM';
+      return 'FAIR';
+    }
+
+    async function refreshRealtimeWeather() {
+      const nodes = Array.from(document.querySelectorAll('.live-weather'));
+      const uniqueCoords = new Map();
+
+      nodes.forEach((node) => {
+        const key = `${node.dataset.lat},${node.dataset.lon}`;
+        if (!uniqueCoords.has(key)) {
+          uniqueCoords.set(key, { lat: node.dataset.lat, lon: node.dataset.lon });
+        }
+      });
+
+      await Promise.all(
+        Array.from(uniqueCoords.entries()).map(async ([key, { lat, lon }]) => {
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=mph&timezone=Asia%2FKolkata`;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error('Weather fetch failed');
+            const data = await res.json();
+            const cur = data.current;
+            const temp = cur.temperature_2m.toFixed(1);
+            const cond = decodeWeatherCode(cur.weather_code);
+            const wind = Math.round(cur.wind_speed_10m);
+            const formatted = `${temp}°C · ${cond} · ${wind} MPH`;
+
+            nodes.forEach((n) => {
+              if (`${n.dataset.lat},${n.dataset.lon}` === key) {
+                const textEl = n.querySelector('.weather-text');
+                if (textEl.textContent !== formatted) {
+                  gsap.fromTo(
+                    textEl,
+                    { opacity: 0.25, y: -3 },
+                    { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+                  );
+                  textEl.textContent = formatted;
+                }
+              }
+            });
+          } catch (_) {
+            // Retain last known live reading if offline
+          }
+        })
+      );
+    }
+
+    refreshRealtimeWeather();
+    setInterval(refreshRealtimeWeather, 180000);
+
+    /* =========================================================
+       HEAVY GSAP CHOREOGRAPHY (SNAPPY, SMOOTH & TOUCH-READY)
+       ========================================================= */
+    let current = 0;
+    let isAnimating = false;
+    let progressTween = null;
+    let kenBurnsTween = null;
+    const SLIDE_DURATION = 7;
+
+    const slideEls = Array.from(document.querySelectorAll('.slide'));
+
+    function animateSlideIn(slideEl, direction = 1) {
+      const bg = slideEl.querySelector('.slide-bg');
+      const badges = slideEl.querySelector('.badge-row');
+      const headline = slideEl.querySelector('.headline');
+      const desc = slideEl.querySelector('.description');
+      const cta = slideEl.querySelector('.cta-row, .qr-panel');
+      const telemetry = slideEl.querySelector('.telemetry-strip');
+
+      if (kenBurnsTween) kenBurnsTween.kill();
+      gsap.set(bg, { scale: 1.12 });
+      kenBurnsTween = gsap.to(bg, {
+        scale: 1,
+        duration: SLIDE_DURATION + 1.5,
+        ease: 'none'
+      });
+
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      tl.fromTo(
+        badges,
+        { y: 18 * direction, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 },
+        0.12
+      )
+      .fromTo(
+        headline,
+        { yPercent: 105 * direction, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.8 },
+        0.18
+      )
+      .fromTo(
+        desc,
+        { y: 22 * direction, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65 },
+        0.28
+      )
+      .fromTo(
+        telemetry,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55 },
+        0.32
+      );
+
+      if (cta) {
+        tl.fromTo(
+          cta,
+          { y: 18 * direction, opacity: 0, scale: 0.97 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' },
+          0.36
+        );
+      }
+    }
+
+    function startProgressBar(index) {
+      if (progressTween) progressTween.kill();
+
+      document.querySelectorAll('.slide').forEach((sEl) => {
+        sEl.querySelectorAll('.nav-pill-fill').forEach((fill, idx) => {
+          gsap.killTweensOf(fill);
+          gsap.set(fill, { scaleX: idx < index ? 1 : 0 });
+        });
+      });
+
+      const activeFills = slideEls[index].querySelectorAll('.nav-pill-fill');
+      const targetFill = activeFills[index];
+      if (targetFill) {
+        progressTween = gsap.fromTo(
+          targetFill,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: SLIDE_DURATION,
+            ease: 'none',
+            onComplete: () => goToSlide(current + 1, 1)
+          }
+        );
+      }
+    }
+
+    function goToSlide(nextIndex, forcedDir = null) {
+      const total = SLIDES.length;
+      const target = (nextIndex + total) % total;
+      if (target === current || isAnimating) return;
+
+      isAnimating = true;
+      const direction = forcedDir !== null ? forcedDir : (target > current ? 1 : -1);
+      const outgoing = slideEls[current];
+      const incoming = slideEls[target];
+
+      current = target;
+      slideCounter.textContent = SLIDES[current].index;
+
+      gsap.set(incoming, {
+        visibility: 'visible',
+        opacity: 1,
+        zIndex: 3,
+        clipPath: direction > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'
+      });
+      gsap.set(outgoing, { zIndex: 2 });
+
+      const transTl = gsap.timeline({
+        onComplete: () => {
+          gsap.set(outgoing, { visibility: 'hidden', opacity: 0, zIndex: 1, clearProps: 'clipPath' });
+          gsap.set(incoming, { zIndex: 2, clearProps: 'clipPath' });
+          isAnimating = false;
+        }
+      });
+
+      transTl
+        .to(outgoing, {
+          scale: 0.96,
+          opacity: 0.35,
+          duration: 0.85,
+          ease: 'power3.inOut'
+        }, 0)
+        .to(incoming, {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.85,
+          ease: 'expo.inOut'
+        }, 0);
+
+      animateSlideIn(incoming, direction);
+      startProgressBar(current);
+    }
+
+    // Initial entrance animation
+    animateSlideIn(slideEls[0], 1);
+    startProgressBar(0);
+
+    document.getElementById('brandHome').addEventListener('click', () => goToSlide(0, -1));
+
+    // Delegate button & pill interactions
+    stage.addEventListener('click', (e) => {
+      const pill = e.target.closest('.nav-pill');
+      if (pill) {
+        goToSlide(Number(pill.dataset.goto));
+        return;
+      }
+      if (e.target.closest('.prev-btn')) {
+        goToSlide(current - 1, -1);
+        return;
+      }
+      if (e.target.closest('.next-btn')) {
+        goToSlide(current + 1, 1);
+        return;
+      }
+      const cta = e.target.closest('[data-cta]');
+      if (cta) {
+        const action = cta.dataset.cta;
+        if (action === 'register') {
+          goToSlide(SLIDES.length - 1, 1);
+        } else {
+          const subject = encodeURIComponent(`Trailmates Booking: ${action}`);
+          window.location.href = `mailto:trailmates9@gmail.com?subject=${subject}`;
+        }
+      }
+    });
+
+    // Snappy GSAP button micro-interactions
+    document.querySelectorAll('.magnetic-btn, .arrow-btn, .audio-toggle').forEach((btn) => {
+      btn.addEventListener('pointerdown', () => gsap.to(btn, { scale: 0.92, duration: 0.12 }));
+      btn.addEventListener('pointerup', () => gsap.to(btn, { scale: 1, duration: 0.25, ease: 'back.out(2)' }));
+      btn.addEventListener('pointerleave', () => gsap.to(btn, { scale: 1, duration: 0.2 }));
+    });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToSlide(current + 1, 1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goToSlide(current - 1, -1);
+    });
+
+    // Desktop trackpad / wheel navigation
+    let wheelCooldown = false;
+    window.addEventListener('wheel', (e) => {
+      if (wheelCooldown || Math.abs(e.deltaY) < 20) return;
+      wheelCooldown = true;
+      goToSlide(e.deltaY > 0 ? current + 1 : current - 1, e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { wheelCooldown = false; }, 900);
+    }, { passive: true });
+
+    // Mobile Touch Swipe Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        goToSlide(dx < 0 ? current + 1 : current - 1, dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    /* =========================================================
+       AUTOPLAY LOCAL MP3 CONTROLLER:
+       C:\Users\astha\Downloads\Design\To_del\code\Dilli - 6.mp3
+       ========================================================= */
+    const audioToggle = document.getElementById('audioToggle');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const localAudio = document.getElementById('localAudio');
+    const mp3Picker = document.getElementById('mp3Picker');
+
+    const AUDIO_CANDIDATES = [
+      'Dilli%20-%206.mp3',
+      `${BASE_LOCAL_FOLDER}Dilli%20-%206.mp3`
+    ];
+    let audioCandidateIdx = 0;
+    let userExplicitlyPaused = false;
+    let fileMissing = false;
+    let pulseTween = null;
+
+    localAudio.src = AUDIO_CANDIDATES[0];
+
+    localAudio.addEventListener('error', () => {
+      audioCandidateIdx += 1;
+      if (audioCandidateIdx < AUDIO_CANDIDATES.length) {
+        localAudio.src = AUDIO_CANDIDATES[audioCandidateIdx];
+        if (!userExplicitlyPaused) tryAutoPlay();
+      } else {
+        fileMissing = true;
+      }
+    });
+
+    function syncAudioUI(playing) {
+      audioToggle.classList.toggle('is-playing', playing);
+      iconPlay.style.display = playing ? 'none' : 'block';
+      iconPause.style.display = playing ? 'block' : 'none';
+
+      if (pulseTween) pulseTween.kill();
+      if (playing) {
+        pulseTween = gsap.to(audioToggle, {
+          boxShadow: '0 0 0 6px rgba(242, 100, 25, 0.24)',
+          duration: 0.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      } else {
+        gsap.set(audioToggle, { boxShadow: 'none' });
+      }
+    }
+
+    async function tryAutoPlay() {
+      if (userExplicitlyPaused || fileMissing || !localAudio.paused) return;
+      try {
+        await localAudio.play();
+        syncAudioUI(true);
+        removeUnlockListeners();
+      } catch (_) {
+        // Unlocks automatically on first tap/scroll/keypress
+      }
+    }
+
+    function removeUnlockListeners() {
+      ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((evt) => {
+        window.removeEventListener(evt, tryAutoPlay);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', tryAutoPlay);
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((evt) => {
+      window.addEventListener(evt, tryAutoPlay, { passive: true });
+    });
+
+    audioToggle.addEventListener('click', async (e) => {
+      e.stopPropagation();
+
+      if (!localAudio.paused) {
+        userExplicitlyPaused = true;
+        localAudio.pause();
+        syncAudioUI(false);
+        return;
+      }
+
+      userExplicitlyPaused = false;
+      if (fileMissing) {
+        mp3Picker.click();
+        return;
+      }
+
+      try {
+        await localAudio.play();
+        syncAudioUI(true);
+      } catch (_) {
+        mp3Picker.click();
+      }
+    });
+
+    mp3Picker.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      fileMissing = false;
+      userExplicitlyPaused = false;
+      localAudio.src = URL.createObjectURL(file);
+      await localAudio.play();
+      syncAudioUI(true);
+    });
+  </script>
+</body>
+</html>
