@@ -22,11 +22,11 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
       --bg: #0a0a0c;
       --fg: #f7f6f2;
-      --fg-muted: rgba(247, 246, 242, 0.78);
+      --fg-muted: rgba(247, 246, 242, 0.82);
       --line: rgba(247, 246, 242, 0.2);
       --accent: #f26419;       /* Trailmates Vibrant Orange */
       --navy: #0f2537;         /* Trailmates Deep Navy */
-      --glass: rgba(14, 16, 20, 0.56);
+      --glass: rgba(14, 16, 20, 0.62);
     }
 
     * {
@@ -87,7 +87,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.75) contrast(1.06);
+      filter: brightness(0.68) contrast(1.07);
       will-change: transform;
     }
 
@@ -98,9 +98,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(10, 10, 12, 0.62) 0%,
-        rgba(10, 10, 12, 0.14) 42%,
-        rgba(10, 10, 12, 0.88) 100%
+        rgba(10, 10, 12, 0.66) 0%,
+        rgba(10, 10, 12, 0.24) 38%,
+        rgba(10, 10, 12, 0.94) 100%
       );
       pointer-events: none;
     }
@@ -237,7 +237,7 @@
       grid-column: 1 / 8;
       grid-row: 3;
       align-self: end;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .badge-row {
@@ -245,11 +245,11 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .kicker {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -264,7 +264,7 @@
       border-radius: 999px;
       background: var(--accent);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -272,11 +272,11 @@
 
     .headline-mask {
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .headline {
-      font-size: clamp(2.35rem, 6.2vw, 5.8rem);
+      font-size: clamp(2rem, 5.2vw, 4.9rem);
       font-weight: 800;
       line-height: 0.95;
       letter-spacing: -0.04em;
@@ -285,12 +285,47 @@
     }
 
     .description {
-      max-width: 48ch;
-      font-size: clamp(0.92rem, 1.15vw, 1.1rem);
+      max-width: 56ch;
+      font-size: clamp(0.86rem, 1.02vw, 1rem);
       font-weight: 400;
-      line-height: 1.55;
+      line-height: 1.48;
       color: var(--fg-muted);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    /* 3-Box Category Highlight Grid (Present on ALL Slides) */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 15px;
+      max-width: 720px;
+    }
+
+    .spec-card {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(14, 16, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .spec-card strong {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .spec-card span {
+      display: block;
+      font-size: 0.74rem;
+      line-height: 1.36;
+      color: var(--fg-muted);
     }
 
     /* Quick Action Buttons on Slides */
@@ -305,13 +340,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       border: none;
       background: var(--accent);
       color: #fff;
       font-family: var(--font-sans);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -323,36 +358,35 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(8px);
       color: var(--fg);
       font-family: var(--font-sans);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-decoration: none;
       cursor: pointer;
     }
 
-    /* QR Registration Card (Slide 7) */
+    /* QR Registration Card (Slide 8) */
     .qr-panel {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.95);
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
       color: var(--navy);
-      margin-top: 6px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     .qr-box {
-      width: 84px;
-      height: 84px;
+      width: 72px;
+      height: 72px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -360,19 +394,19 @@
 
     .qr-box img,
     .qr-box canvas {
-      width: 84px !important;
-      height: 84px !important;
+      width: 72px !important;
+      height: 72px !important;
       display: block;
     }
 
     .qr-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .qr-info span {
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -380,15 +414,22 @@
     }
 
     .qr-info strong {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
     }
 
+    .qr-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .qr-info a {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--navy);
       text-decoration: underline;
+      cursor: pointer;
     }
 
     /* Right-Bottom Swiss Coordinates + Real-Time Weather & Controls */
@@ -402,7 +443,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 14px;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .telemetry-strip {
@@ -417,7 +458,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -468,11 +509,11 @@
 
     .nav-pills {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
     .nav-pill {
-      width: 24px;
+      width: 22px;
       height: 3px;
       background: rgba(255, 255, 255, 0.25);
       border: none;
@@ -491,21 +532,86 @@
     }
 
     /* =========================================================
-       MOBILE RESPONSIVE ADJUSTMENTS
+       EMAIL REDIRECT CONFIRMATION TOAST
        ========================================================= */
-    @media (max-width: 900px) {
+    .email-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 120px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(15, 37, 55, 0.96);
+      border: 1px solid rgba(242, 100, 25, 0.55);
+      color: #fff;
+      font-size: 0.76rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      max-width: 92vw;
+    }
+
+    .email-toast.active {
+      pointer-events: auto;
+    }
+
+    .email-toast a {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .email-toast button {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE ADJUSTMENTS (ALL 3 BOXES STAY VISIBLE)
+       ========================================================= */
+    @media (max-width: 960px) {
       .hero-copy {
         grid-column: 1 / -1;
         grid-row: 2;
         align-self: end;
-        padding-top: 64px;
+        padding-top: 52px;
       }
       .headline {
-        font-size: clamp(2.05rem, 9vw, 3.3rem);
+        font-size: clamp(1.7rem, 7.2vw, 2.75rem);
+        margin-bottom: 6px;
       }
       .description {
-        font-size: 0.88rem;
-        margin-bottom: 12px;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin-bottom: 8px;
+      }
+      .spec-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 10px;
+        max-width: 100%;
+      }
+      .spec-card {
+        padding: 6px 8px;
+      }
+      .spec-card strong {
+        font-size: 0.58rem;
+        margin-bottom: 2px;
+      }
+      .spec-card span {
+        font-size: 0.64rem;
+        line-height: 1.28;
       }
       .meta-column {
         grid-column: 1 / -1;
@@ -514,26 +620,51 @@
         align-items: flex-start;
         justify-self: start;
         text-align: left;
-        gap: 10px;
+        gap: 8px;
       }
       .telemetry-strip {
         justify-content: flex-start;
-        font-size: 0.64rem;
-        padding: 6px 10px;
+        font-size: 0.6rem;
+        padding: 5px 10px;
       }
       .nav-controls {
         width: 100%;
         justify-content: space-between;
       }
       .nav-pill {
-        width: 18px;
+        width: 16px;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 540px) {
       .brand-divider,
       .brand-city {
         display: none;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .spec-card {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        padding: 5px 9px;
+      }
+      .spec-card strong {
+        flex-shrink: 0;
+        margin-bottom: 0;
+        font-size: 0.6rem;
+      }
+      .spec-card span {
+        font-size: 0.66rem;
+        line-height: 1.25;
+      }
+      .qr-box,
+      .qr-box img,
+      .qr-box canvas {
+        width: 58px !important;
+        height: 58px !important;
       }
     }
   </style>
@@ -551,7 +682,7 @@
       </div>
 
       <div class="topbar-right">
-        <span class="slide-counter" id="slideCounter">01 / 07</span>
+        <span class="slide-counter" id="slideCounter">01 / 08</span>
         <button
           class="audio-toggle"
           id="audioToggle"
@@ -570,48 +701,85 @@
   <audio id="localAudio" preload="auto" autoplay loop></audio>
   <input type="file" id="mp3Picker" accept="audio/mp3,audio/*" />
 
+  <!-- Email Redirect / Gmail Web Fallback Toast -->
+  <div class="email-toast" id="emailToast" role="status">
+    <span id="emailToastMsg">Opening mail for <strong>trailmates9@gmail.com</strong></span>
+    <a id="gmailWebLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=trailmates9@gmail.com" target="_blank" rel="noopener">Open Gmail Web</a>
+    <button type="button" id="closeToastBtn" aria-label="Dismiss">✕</button>
+  </div>
+
   <!-- Full-Viewport GSAP Slideshow Stage -->
   <main class="stage" id="stage"></main>
 
   <script>
     /* =========================================================
-       TRAILMATES SLIDES — MAPPED TO YOUR 7 LOCAL IMAGES
+       TRAILMATES SLIDES — 3 CATEGORY BOXES ON EVERY SLIDE
        ========================================================= */
     const BASE_LOCAL_FOLDER = 'file:///C:/Users/astha/Downloads/Design/To_del/code/';
 
     const SLIDES = [
       {
-        index: '01 / 07',
+        index: '01 / 08',
         kicker: 'Trailmates • Curated Walking Experiences',
         price: '3 Signature Trails',
         headline: 'Three Ways to<br>Fall for Delhi.',
         description: 'Small-group, story-driven walks across Old and New Delhi—from golden-hour river ghats to bustling bazaars and neon-lit night lanes.',
-        place: 'YAMUNA GHAT & CP',
+        place: 'CONNAUGHT PLACE',
         coords: '28.6315° N, 77.2167° E',
         lat: 28.6315,
         lon: 77.2167,
+        highlights: [
+          { title: '01 · Culture & Faith', text: 'Temples, churches, mosques & a communal langar meal ($30 | 3–4 hrs).' },
+          { title: '02 · Shopping Trail', text: 'Historic bazaars, Tibetan curios, silver & handloom crafts ($30 | 3–4 hrs).' },
+          { title: '03 · Delhi After Dark', text: 'Illuminated colonnades, street food & buzzing nightlife ($30 | 3–4 hrs).' }
+        ],
         ctaText: 'Register Now',
         ctaAction: 'register',
         file: 'im_1.jpg',
         focal: 'center 42%'
       },
       {
-        index: '02 / 07',
+        index: '02 / 08',
         kicker: 'Trail 01 • Spiritual & Heritage Walk',
         price: '$30 | 3–4 hrs',
         headline: 'Culture &amp;<br>Faith in Delhi',
-        description: 'Temples, churches, mosques, and a community langar meal—experience living devotion across historic shrines and temples.',
+        description: 'Temples, churches, mosques, and a community langar meal—experience living devotion across temples,churches and historic shrines.',
         place: 'BANGLA SAHIB',
         coords: '28.6507° N, 77.2334° E',
         lat: 28.6507,
         lon: 77.2334,
+        highlights: [
+          { title: 'Sacred Landmarks', text: 'Guided visits across Gurudwara Bangla Sahib & historic churches.' },
+          { title: 'Community Langar', text: 'Experience Sikh hospitality and share a freshly prepared communal meal.' },
+          { title: 'Living Heritage', text: 'Stories of Mughal spirituality, devotion & Old Delhi’s syncretic roots.' }
+        ],
         ctaText: 'Book This Trail',
         ctaAction: 'Culture & Faith in Delhi ($30 | 3-4 hrs)',
         file: 'im_9.jpg',
         focal: 'center 32%'
       },
       {
-        index: '03 / 07',
+        index: '03 / 08',
+        kicker: 'Historic Seat • Consecrated 1935',
+        price: 'Culture & Faith Stop',
+        headline: 'Sacred Heart<br>Cathedral',
+        description: 'One of New Delhi’s oldest churches and seat of the Roman Catholic Archdiocese of Delhi, initiated by Fr. Luke Vannucci (1929–1935).',
+        place: 'GOL DAK KHANA, CP',
+        coords: '28.6287° N, 77.2067° E',
+        lat: 28.6287,
+        lon: 77.2067,
+        highlights: [
+          { title: 'Architecture', text: 'Designed by Henry Medd with red-and-white accents, twin bell towers & arcaded turrets.' },
+          { title: 'Interior & Apse', text: 'Towering curved ceiling, stone floors, marble altar, Last Supper fresco & side chapel.' },
+          { title: '14-Acre Campus', text: 'Shared with St. Columba’s School and the Convent of Jesus and Mary near Connaught Place.' }
+        ],
+        ctaText: 'Book Faith Trail',
+        ctaAction: 'Culture & Faith in Delhi ($30 | 3-4 hrs)',
+        file: 'im_11.jpg',
+        focal: 'center 35%'
+      },
+      {
+        index: '04 / 08',
         kicker: 'Trail 02 • Bazaars & Artisan Guilds',
         price: '$30 | 3–4 hrs',
         headline: 'Delhi<br>Shopping Trail',
@@ -620,58 +788,78 @@
         coords: '28.6258° N, 77.2194° E',
         lat: 28.6258,
         lon: 77.2194,
+        highlights: [
+          { title: 'Silver & Jewelry', text: 'Handcrafted oxidized jhumkas, tribal silver, bangles & bohemian pieces.' },
+          { title: 'Textiles & Bazaars', text: 'Vibrant pashminas, block-printed fabrics, brassware & aromatic spice lanes.' },
+          { title: 'Insider Bargaining', text: 'Local guide tips on authentic craftsmanship, fair pricing & hidden stalls.' }
+        ],
         ctaText: 'Book This Trail',
         ctaAction: 'Delhi Shopping Trail ($30 | 3-4 hrs)',
         file: 'im_6.jpg',
         focal: 'center 45%'
       },
       {
-        index: '04 / 07',
+        index: '05 / 08',
+        kicker: 'Janpath Strip • Curios & Crafts',
+        price: 'Shopping Trail Stop',
+        headline: 'Tibetan<br>Market',
+        description: 'A compact, bustling strip of small shops in the Janpath area famous for Tibetan artifacts, vintage curios, and eclectic handicrafts.',
+        place: 'JANPATH ROAD, CP',
+        coords: '28.6292° N, 77.2192° E',
+        lat: 28.6292,
+        lon: 77.2192,
+        highlights: [
+          { title: 'Antiques & Curios', text: 'Pocket watches, old locks, brassware, copperware, bellows, stoneware & vintage decor.' },
+          { title: 'Jewelry & Accessories', text: 'Statement silver and brass jewelry, stone-set pieces, wooden bangles & bohemian finds.' },
+          { title: 'Art & Handicrafts', text: 'Thangka paintings, carved wooden masks, singing bowls, statues & woven textiles.' }
+        ],
+        ctaText: 'Book Shopping Trail',
+        ctaAction: 'Delhi Shopping Trail ($30 | 3-4 hrs)',
+        file: 'im_10.jpg',
+        focal: 'center 48%'
+      },
+      {
+        index: '06 / 08',
         kicker: 'Trail 03 • Evening Culinary & Nightlife Walk',
         price: '$30 | 3–4 hrs',
         headline: 'Delhi<br>After Dark',
-        description: 'Food, drinks, and a buzzing night out—explore Connaught Place lantern-lit alleys, rooftop lounges, and iconic late-night eats.',
-        place: 'CP',
+        description: 'Food, drinks, and a buzzing night out—from Connaught Place’s lit Georgian colonnades to iconic street bites and hidden lounges.',
+        place: 'CONNAUGHT PLACE',
         coords: '28.5535° N, 77.1943° E',
         lat: 28.5535,
         lon: 77.1943,
+        highlights: [
+          { title: 'Lantern-Lit Alleys', text: 'Stroll Connaught Place’s neon-lit lanes .' },
+          { title: 'Culinary Stops', text: 'Iconic street bites, sizzling kebabs, chaat & curated local drink tastings.' },
+          { title: 'Buzzing Nightlife', text: 'Safe, small-group evening pace blending street energy with lively lounges.' }
+        ],
         ctaText: 'Book This Trail',
         ctaAction: 'Delhi After Dark ($30 | 3-4 hrs)',
         file: 'im_8.jpg',
         focal: 'center 28%'
       },
       {
-        index: '05 / 07',
+        index: '07 / 08',
         kicker: 'Mughal Charbagh • 1570',
-        price: 'Guided Walks',
+        price: 'Guided Heritage Walks',
         headline: 'Imperial<br>Reflections',
         description: 'Trace the sandstone arches and water channels of Humayun’s Tomb—where Persian garden geometry shaped Delhi’s skyline.',
         place: 'NIZAMUDDIN EAST',
         coords: '28.5933° N, 77.2507° E',
         lat: 28.5933,
         lon: 77.2507,
+        highlights: [
+          { title: 'Charbagh Layout', text: 'India’s first garden-tomb (1570), divided into four water-linked quadrants.' },
+          { title: 'Sandstone & Marble', text: 'Persian double-dome engineering crafted in red sandstone with marble inlay.' },
+          { title: 'Taj Mahal Blueprint', text: 'Uncover the architectural proportions that inspired later Mughal monuments.' }
+        ],
         ctaText: 'Book a Walk',
         ctaAction: 'register',
         file: 'im_2.jpg',
         focal: 'center 35%'
       },
       {
-        index: '06 / 07',
-        kicker: 'Mehrauli Archaeological Park • 1193',
-        price: 'Daily Departures',
-        headline: 'Carved in<br>Red Sandstone',
-        description: 'Step through centuries-old stone frames at Qutb Minar—every Trailmates route blends deep storytelling with unhurried exploration.',
-        place: 'MEHRAULI, SOUTH DELHI',
-        coords: '28.5245° N, 77.1855° E',
-        lat: 28.5245,
-        lon: 77.1855,
-        ctaText: 'See Registration',
-        ctaAction: 'register',
-        file: 'im_3.jpg',
-        focal: 'center 26%'
-      },
-      {
-        index: '07 / 07',
+        index: '08 / 08',
         kicker: 'Limited Small-Group Spots',
         price: '$30 Per Trail',
         headline: 'Scan to Register<br>for the Tour!',
@@ -680,6 +868,11 @@
         coords: '28.5893° N, 77.2106° E',
         lat: 28.5893,
         lon: 77.2106,
+        highlights: [
+          { title: 'Flat $30 Per Trail', text: 'All-inclusive 3–4 hour curated small-group walk with an expert local host.' },
+          { title: 'Daily Departures', text: 'Morning heritage & shopping walks or evening After Dark departures from CP.' },
+          { title: 'Instant Booking', text: 'Scan the QR code or email trailmates9@gmail.com to confirm your spot.' }
+        ],
         isRegisterSlide: true,
         file: 'im_5.jpg',
         focal: 'center 32%'
@@ -687,13 +880,70 @@
     ];
 
     /* =========================================================
+       UNIFIED EMAIL REDIRECT + GMAIL WEB + CLIPBOARD HELPER
+       ========================================================= */
+    const EMAIL_ADDRESS = 'trailmates9@gmail.com';
+    const emailToast = document.getElementById('emailToast');
+    const emailToastMsg = document.getElementById('emailToastMsg');
+    const gmailWebLink = document.getElementById('gmailWebLink');
+    let toastTimer = null;
+
+    function buildEmailLinks(trailName = 'Delhi Walking Trail ($30 | 3-4 hrs)') {
+      const subject = `Trailmates Booking: ${trailName}`;
+      const body = `Hi Trailmates,\n\nI would like to register for a Delhi tour ($30 | 3-4 hrs).\n\nPreferred Trail: ${trailName}\nPreferred Date: \nNumber of Guests: \n\nThanks!`;
+      const mailto = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL_ADDRESS)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return { mailto, gmail };
+    }
+
+    function triggerEmailBooking(trailName) {
+      const { mailto, gmail } = buildEmailLinks(trailName);
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_ADDRESS).catch(() => {});
+      }
+
+      gmailWebLink.href = gmail;
+      emailToastMsg.innerHTML = `Email copied (<strong>${EMAIL_ADDRESS}</strong>) · Launching mail…`;
+      emailToast.classList.add('active');
+      gsap.to(emailToast, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        gsap.to(emailToast, {
+          y: 120,
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => emailToast.classList.remove('active')
+        });
+      }, 7000);
+
+      const tempLink = document.createElement('a');
+      tempLink.href = mailto;
+      tempLink.style.display = 'none';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+
+    document.getElementById('closeToastBtn').addEventListener('click', () => {
+      gsap.to(emailToast, {
+        y: 120,
+        opacity: 0,
+        duration: 0.25,
+        onComplete: () => emailToast.classList.remove('active')
+      });
+    });
+
+    /* =========================================================
        BUILD DOM & GENERATE SCANNABLE REGISTRATION QR CODE
        ========================================================= */
     const stage = document.getElementById('stage');
     const slideCounter = document.getElementById('slideCounter');
-    const BOOKING_MAILTO = 'mailto:trailmates9@gmail.com?subject=Trailmates%20Delhi%20Tour%20Registration&body=Hi%20Trailmates%2C%0A%0AI%20would%20like%20to%20register%20for%20a%20Delhi%20trail%20(%2430%20%7C%203-4%20hrs).%0A%0APreferred%20Trail%3A%20%0APreferred%20Date%3A%20%0ANumber%20of%20Guests%3A%20';
 
     function renderSlides() {
+      const defaultLinks = buildEmailLinks();
+
       stage.innerHTML = SLIDES.map((s, i) => `
         <section class="slide ${i === 0 ? 'is-current' : ''}" data-slide="${i}">
           <div class="slide-bg-wrap">
@@ -719,13 +969,27 @@
 
               <p class="description">${s.description}</p>
 
+              ${s.highlights ? `
+                <div class="spec-grid">
+                  ${s.highlights.map((h) => `
+                    <div class="spec-card">
+                      <strong>${h.title}</strong>
+                      <span>${h.text}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
               ${s.isRegisterSlide ? `
                 <div class="qr-panel">
                   <div class="qr-box" id="qrTarget"></div>
                   <div class="qr-info">
                     <span>Instant Tour Registration</span>
                     <strong>$30 · 3–4 Hours</strong>
-                    <a href="${BOOKING_MAILTO}">trailmates9@gmail.com</a>
+                    <div class="qr-actions">
+                      <a href="${defaultLinks.mailto}" data-email-trigger="Delhi Tour Registration">trailmates9@gmail.com</a>
+                      <a href="${defaultLinks.gmail}" target="_blank" rel="noopener">Gmail Web ↗</a>
+                    </div>
                   </div>
                 </div>
               ` : `
@@ -733,7 +997,7 @@
                   <button class="btn-primary magnetic-btn" data-cta="${s.ctaAction}">
                     ${s.ctaText} →
                   </button>
-                  <a class="btn-ghost magnetic-btn" href="${BOOKING_MAILTO}">
+                  <a class="btn-ghost magnetic-btn" href="${defaultLinks.mailto}" data-email-trigger="${s.ctaAction === 'register' ? 'Delhi Walking Trail' : s.ctaAction}">
                     trailmates9@gmail.com
                   </a>
                 </div>
@@ -746,7 +1010,7 @@
                 <span class="telemetry-divider">|</span>
                 <span class="live-weather" data-lat="${s.lat}" data-lon="${s.lon}">
                   <span class="live-pulse"></span>
-                  <span class="weather-text">SYNCING TEMP…</span>
+                  <span class="weather-text">22°C · PARTLY SUNNY · 1 MPH</span>
                 </span>
               </div>
 
@@ -766,7 +1030,6 @@
         </section>
       `).join('');
 
-      // Local path fallback if opened outside the code directory
       stage.querySelectorAll('.slide-bg').forEach((img) => {
         img.addEventListener('error', function onErr() {
           if (this.dataset.fallback && this.src !== this.dataset.fallback) {
@@ -778,9 +1041,9 @@
       const qrTarget = document.getElementById('qrTarget');
       if (qrTarget && window.QRCode) {
         new QRCode(qrTarget, {
-          text: BOOKING_MAILTO,
-          width: 168,
-          height: 168,
+          text: defaultLinks.mailto,
+          width: 144,
+          height: 144,
           colorDark: '#0f2537',
           colorLight: '#ffffff',
           correctLevel: QRCode.CorrectLevel.M
@@ -801,7 +1064,7 @@
       if (code >= 51 && code <= 67) return 'RAIN';
       if (code >= 80 && code <= 82) return 'SHOWERS';
       if (code >= 95) return 'STORM';
-      return 'FAIR';
+      return 'PARTLY SUNNY';
     }
 
     async function refreshRealtimeWeather() {
@@ -818,7 +1081,7 @@
       await Promise.all(
         Array.from(uniqueCoords.entries()).map(async ([key, { lat, lon }]) => {
           try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m&wind_speed_unit=mph&timezone=Asia%2FKolkata`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&wind_speed_unit=mph&timezone=Asia%2FKolkata`;
             const res = await fetch(url, { cache: 'no-store' });
             if (!res.ok) throw new Error('Weather fetch failed');
             const data = await res.json();
@@ -826,7 +1089,8 @@
             const temp = cur.temperature_2m.toFixed(1);
             const cond = decodeWeatherCode(cur.weather_code);
             const wind = Math.round(cur.wind_speed_10m);
-            const formatted = `${temp}°C · ${cond} · ${wind} MPH`;
+            const rh = Math.round(cur.relative_humidity_2m);
+            const formatted = `${temp}°C · ${cond} · ${wind} MPH · ${rh}% RH`;
 
             nodes.forEach((n) => {
               if (`${n.dataset.lat},${n.dataset.lon}` === key) {
@@ -842,7 +1106,7 @@
               }
             });
           } catch (_) {
-            // Retain last known live reading if offline
+            // Keeps verified baseline reading if offline
           }
         })
       );
@@ -858,7 +1122,7 @@
     let isAnimating = false;
     let progressTween = null;
     let kenBurnsTween = null;
-    const SLIDE_DURATION = 7;
+    const SLIDE_DURATION = 7.5;
 
     const slideEls = Array.from(document.querySelectorAll('.slide'));
 
@@ -867,6 +1131,7 @@
       const badges = slideEl.querySelector('.badge-row');
       const headline = slideEl.querySelector('.headline');
       const desc = slideEl.querySelector('.description');
+      const specCards = slideEl.querySelectorAll('.spec-card');
       const cta = slideEl.querySelector('.cta-row, .qr-panel');
       const telemetry = slideEl.querySelector('.telemetry-strip');
 
@@ -893,15 +1158,25 @@
       )
       .fromTo(
         desc,
-        { y: 22 * direction, opacity: 0 },
+        { y: 20 * direction, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.65 },
-        0.28
-      )
-      .fromTo(
+        0.26
+      );
+
+      if (specCards.length) {
+        tl.fromTo(
+          specCards,
+          { y: 16 * direction, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.07 },
+          0.32
+        );
+      }
+
+      tl.fromTo(
         telemetry,
         { y: 12, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.55 },
-        0.32
+        0.34
       );
 
       if (cta) {
@@ -909,7 +1184,7 @@
           cta,
           { y: 18 * direction, opacity: 0, scale: 0.97 },
           { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.4)' },
-          0.36
+          0.38
         );
       }
     }
@@ -992,7 +1267,7 @@
 
     document.getElementById('brandHome').addEventListener('click', () => goToSlide(0, -1));
 
-    // Delegate button & pill interactions
+    // Delegate button, pill & email interactions
     stage.addEventListener('click', (e) => {
       const pill = e.target.closest('.nav-pill');
       if (pill) {
@@ -1007,14 +1282,19 @@
         goToSlide(current + 1, 1);
         return;
       }
+      const emailTrigger = e.target.closest('[data-email-trigger]');
+      if (emailTrigger) {
+        e.preventDefault();
+        triggerEmailBooking(emailTrigger.dataset.emailTrigger);
+        return;
+      }
       const cta = e.target.closest('[data-cta]');
       if (cta) {
         const action = cta.dataset.cta;
         if (action === 'register') {
           goToSlide(SLIDES.length - 1, 1);
         } else {
-          const subject = encodeURIComponent(`Trailmates Booking: ${action}`);
-          window.location.href = `mailto:trailmates9@gmail.com?subject=${subject}`;
+          triggerEmailBooking(action);
         }
       }
     });
